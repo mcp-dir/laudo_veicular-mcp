@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mcp-dir/laudo_veicular-mcp",
+  "title": "Laudo Veicular",
+  "description": "Used vehicle purchase report from the plate, in a single report: current owner, ownership history, l",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/mcp-dir/laudo_veicular-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.mcp.ai/p_laudo_veicular"
+    }
+  ]
+}

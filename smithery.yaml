@@ -1,0 +1,33 @@
+# Smithery configuration for Laudo Veicular
+# Schema: https://smithery.ai/docs/build/project-config
+# Remote HTTP MCP — server hosted at https://api.mcp.ai/p_laudo_veicular
+
+name: laudo_veicular-mcp
+displayName: "Laudo Veicular"
+description: >
+  Laudo de compra de veículo usado a partir da placa, num relatório só: proprietário atual, histórico de proprietários, gravame, roubo e furto, restrições judiciais, infrações de trânsito e recall, com leilão opcional. Cada item mostra se consultou, se não há registro ou se a fonte falhou, e só as consultas concluídas são cobradas. Hospedado pela plataforma, sem credenciais, pague por consulta com crédito pré-pago.
+
+version: 0.1.0
+license: MIT
+homepage: https://github.com/mcp-dir/laudo_veicular-mcp
+repository: https://github.com/mcp-dir/laudo_veicular-mcp
+
+tags:
+  - laudo_veicular
+  - brazil
+  - horizontal
+  - read-write
+
+# Remote HTTP MCP — sem startCommand local (servidor já hospedado)
+startCommand:
+  type: http
+  url: https://api.mcp.ai/p_laudo_veicular
+
+auth:
+  type: oauth2
+  resourceMetadataUrl: https://api.mcp.ai/p_laudo_veicular/.well-known/oauth-protected-resource
+  fallback:
+    type: agent-auth
+    description: >
+      Para clientes sem OAuth 2.1. O agente expõe uma tool authenticate(token).
+      Usuário gera o JWT em https://app.mcp.ai/agent-auth e cola no chat.
